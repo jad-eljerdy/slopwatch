@@ -37,6 +37,22 @@ import Testing
     #expect(rate.dollars(for: Tokens(input: 272_001, output: 10)) == (272_001 * 16.0 + 600) / 1e6)
 }
 
+@Test func solStandardPriceAndAlias() throws {
+    let tokens = Tokens(input: 100_000, read: 50_000, shortWrite: 25_000, longWrite: 25_000, output: 100_000)
+    for model in ["gpt-5.6-sol", "gpt-5.6"] {
+        let rate = try #require(Pricing.standard.rate(for: model))
+        #expect(abs(rate.dollars(for: tokens) - 3.99375) < 0.000001)
+    }
+}
+
+@Test func cyberCacheTiersByContext() throws {
+    let rate = try #require(Pricing.standard.rate(for: "gpt-6-cyber"))
+    let short = Tokens(input: 122_000, read: 50_000, shortWrite: 50_000, longWrite: 50_000, output: 100_000)
+    let long = Tokens(input: 122_001, read: 50_000, shortWrite: 50_000, longWrite: 50_000, output: 100_000)
+    #expect(abs(rate.dollars(for: short) - 16.29) < 0.000001)
+    #expect(abs(rate.dollars(for: long) - 27.58004) < 0.000001)
+}
+
 @Test func haikuTier() throws {
     let rate = try #require(Pricing.standard.rate(for: "claude-haiku-5-5"))
     #expect(abs(rate.dollars(for: Tokens(input: 200_000)) - 0.1) < 0.000001)
