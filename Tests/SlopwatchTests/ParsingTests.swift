@@ -15,11 +15,17 @@ import Testing
 
 @Test func reversedPair() throws {
     var file = FileIndex()
+    file.model = "gpt-6.2-astra"
     let usage: Fields = ["input_tokens": 10, "total_tokens": 10]
     file.readTokenCount(["info": ["total_token_usage": usage, "last_token_usage": usage]], at: Date())
-    file.readResponse(["response_id": "r", "thread_token_usage": usage, "usage": usage], at: Date())
+    file.readResponse(["response_id": "r", "model": "gpt-6.2-sol",
+                       "thread_token_usage": usage, "usage": usage], at: Date())
+
     #expect(file.events.count == 1)
-    #expect(file.events.values.first?.id == "r")
+    let event = try #require(file.events.values.first)
+    #expect(event.id == "r")
+    #expect(event.model == "gpt-6.2-sol")
+    #expect(event.tokens.total == 10)
 }
 
 @Test func repeatedCodexEvent() throws {
