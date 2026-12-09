@@ -33,6 +33,12 @@ extension Pricing {
 extension Pricing {
     func rate(for model: String) -> Rate? {
         if let exact = models[model] { return exact }
+        switch model {
+        case "anthropic.claude-haiku-5-5", "global.anthropic.claude-haiku-5-5":
+            return models["claude-haiku-5-5"]
+        default:
+            break
+        }
         let base = model.replacingOccurrences(of: #"-\d{4}-?\d{2}-?\d{2}$"#, with: "", options: .regularExpression)
         return models[base]
     }

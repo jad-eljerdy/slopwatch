@@ -58,6 +58,15 @@ import Testing
     #expect(abs(rate.dollars(for: Tokens(input: 200_000)) - 0.1) < 0.000001)
 }
 
+@Test(arguments: ["anthropic.claude-haiku-5-5", "global.anthropic.claude-haiku-5-5"])
+func haikuBedrockModelIDsUseStandardClaudeRates(model: String) throws {
+    let rate = try #require(Pricing.standard.rate(for: model))
+    let short = Tokens(input: 25_000, read: 25_000, shortWrite: 25_000, longWrite: 25_000, output: 10_000)
+    let long = Tokens(input: 25_000, read: 25_001, shortWrite: 25_000, longWrite: 25_000, output: 10_000)
+    #expect(abs(rate.dollars(for: short) - 0.015875) < 0.000001)
+    #expect(abs(rate.dollars(for: long) - 0.07937505) < 0.000001)
+}
+
 @Test func partialDisplay() throws {
     #expect(Display.estimate(Activity(tokens: 10, unpriced: 10)) == "Unpriced")
     #expect(Display.estimate(Activity(tokens: 10, unpriced: 5, dollars: 1)) == "$1.00+")
