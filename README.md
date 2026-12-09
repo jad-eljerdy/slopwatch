@@ -67,7 +67,7 @@ dist/Slopwatch.app/Contents/MacOS/Slopwatch --summary
 
 | Reading | Source |
 | --- | --- |
-| Codex limits | Quota readings in local Codex session logs. |
+| Codex limits | Quota readings in local Codex session logs. Slopwatch requests banked resets from the OpenAI subscription account. |
 | Claude limits | The signed-in Claude Code CLI can contact Anthropic for current limits. Slopwatch requests a fresh reading at your selected interval or when you select **Refresh usage**. The request contains no model prompt. |
 | Token totals | Local Codex session files and Claude project logs, including subagent logs. Activity on another Mac counts only if its logs are also on this Mac. |
 | API value | A bundled table of USD rates for input, output, cache reads, and cache writes. Your subscription bill is a separate number. |

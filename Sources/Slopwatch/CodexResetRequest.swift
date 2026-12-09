@@ -13,7 +13,8 @@ enum CodexResetRequest {
         let input = Pipe()
         let output = Pipe()
         process.executableURL = executable
-        process.arguments = ["app-server", "-c", "analytics.enabled=false", "-c", "otel.exporter=\"none\""]
+        process.arguments = ["app-server", "-c", "model_provider=\"openai\"",
+                             "-c", "analytics.enabled=false", "-c", "otel.exporter=\"none\""]
         process.environment = paths.environment
         process.currentDirectoryURL = URL(filePath: "/")
         process.standardInput = input

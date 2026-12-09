@@ -67,6 +67,9 @@ import Testing
     let script = """
     #!/bin/sh
     set -eu
+    [ "$1" = app-server ]
+    [ "$2" = -c ]
+    [ "$3" = 'model_provider="openai"' ]
     IFS= read -r msg
     case "$msg" in *'"method":"initialize"'*) ;; *) exit 2 ;; esac
     echo '{"id":1,"result":{}}'
