@@ -85,7 +85,7 @@ The local index lives in `~/Library/Caches/local.slopwatch.app/`. It stores coun
 
 ## Change something
 
-The [price table](Sources/Slopwatch/Resources/rates.tsv) is plain text. Edit a row and rebuild. The bundled rates are dated December 9, 2026. Estimates exclude tool fees, service-tier adjustments, regional charges, and subscription fees. Codex cache writes use the default retention rate when the log omits the duration. For Haiku 5.5, the estimate uses the standard Claude API rate for both Claude and Amazon Bedrock model IDs. Some Claude logs also include API-key sessions. See the published rates from [OpenAI](https://developers.openai.com/api/docs/pricing) and [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing).
+The [price table](Sources/Slopwatch/Resources/rates.tsv) is plain text. Edit a row and rebuild. The bundled rates are dated December 12, 2026. Estimates exclude tool fees, service-tier adjustments, regional charges, and subscription fees. Codex cache writes use the default retention rate when the log omits the duration. Estimates use standard Claude API rates for the supported Amazon Bedrock model IDs. Some Claude logs also include API-key sessions. See the published rates from [OpenAI](https://developers.openai.com/api/docs/pricing) and [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing).
 
 | To change | Start here |
 | --- | --- |

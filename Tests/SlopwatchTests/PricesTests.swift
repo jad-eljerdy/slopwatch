@@ -31,10 +31,22 @@ import Testing
     #expect(abs(rate.dollars(for: t) - 37.2) < 0.000001)
 }
 
-@Test func longContext() throws {
-    let rate = try #require(Pricing.standard.rate(for: "gpt-6.2-astra"))
-    #expect(rate.dollars(for: Tokens(input: 272_000)) == 272_000 * 8.0 / 1e6)
-    #expect(rate.dollars(for: Tokens(input: 272_001, output: 10)) == (272_001 * 16.0 + 600) / 1e6)
+@Test(arguments: ["gpt-6.2-astra", "gpt-6.3-astra"])
+func astraRatesAtContextThreshold(model: String) throws {
+    let rate = try #require(Pricing.standard.rate(for: model))
+    let short = Tokens(input: 122_000, read: 50_000, shortWrite: 50_000, longWrite: 50_000, output: 100_000)
+    let long = Tokens(input: 122_001, read: 50_000, shortWrite: 50_000, longWrite: 50_000, output: 100_000)
+    #expect(abs(rate.dollars(for: short) - 6.496) < 0.000001)
+    #expect(abs(rate.dollars(for: long) - 10.992016) < 0.000001)
+}
+
+@Test(arguments: [
+    ("global.anthropic.claude-fable-5-2", 40.0),
+    ("anthropic.claude-opus-5-5", 20.0),
+    ("anthropic.claude-sonnet-5-5", 10.0),
+])
+func bedrockModelIDsUseStandardClaudeRates(model: String, output: Double) {
+    #expect(Pricing.standard.rate(for: model)?.output == output)
 }
 
 @Test func solStandardPriceAndAlias() throws {

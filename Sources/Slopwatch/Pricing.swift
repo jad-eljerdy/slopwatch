@@ -34,6 +34,12 @@ extension Pricing {
     func rate(for model: String) -> Rate? {
         if let exact = models[model] { return exact }
         switch model {
+        case "global.anthropic.claude-fable-5-2":
+            return models["claude-fable-5-2"]
+        case "anthropic.claude-opus-5-5":
+            return models["claude-opus-5-5"]
+        case "anthropic.claude-sonnet-5-5":
+            return models["claude-sonnet-5-5"]
         case "anthropic.claude-haiku-5-5", "global.anthropic.claude-haiku-5-5":
             return models["claude-haiku-5-5"]
         default:
