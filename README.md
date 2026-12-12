@@ -1,6 +1,6 @@
 # Slopwatch
 
-**[Download Slopwatch v1.2.18 for Mac (.dmg)](https://github.com/jad-eljerdy/slopwatch/releases/download/v1.2.18/Slopwatch-1.2.18.dmg)**
+**[Download Slopwatch v1.2.19 for Mac (.dmg)](https://github.com/jad-eljerdy/slopwatch/releases/download/v1.2.19/Slopwatch-1.2.19.dmg)**
 
 A native macOS menu bar app that tracks Codex and Claude Code subscription usage.
 
