@@ -36,6 +36,10 @@ extension Pricing {
         switch model {
         case "global.anthropic.claude-fable-5-2":
             return models["claude-fable-5-2"]
+        case "global.anthropic.claude-opus-5-6":
+            return models["claude-opus-5-6"]
+        case "global.anthropic.claude-sonnet-5-6":
+            return models["claude-sonnet-5-6"]
         case "anthropic.claude-opus-5-5":
             return models["claude-opus-5-5"]
         case "anthropic.claude-sonnet-5-5":

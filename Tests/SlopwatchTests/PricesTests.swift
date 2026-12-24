@@ -42,11 +42,20 @@ func astraRatesAtContextThreshold(model: String) throws {
 
 @Test(arguments: [
     ("global.anthropic.claude-fable-5-2", 40.0),
+    ("global.anthropic.claude-opus-5-6", 20.0),
+    ("global.anthropic.claude-sonnet-5-6", 10.0),
     ("anthropic.claude-opus-5-5", 20.0),
     ("anthropic.claude-sonnet-5-5", 10.0),
 ])
 func bedrockModelIDsUseStandardClaudeRates(model: String, output: Double) {
     #expect(Pricing.standard.rate(for: model)?.output == output)
+}
+
+@Test(arguments: [("claude-opus-5-6", 37.2), ("claude-sonnet-5-6", 18.6)])
+func claude56StandardRates(model: String, expected: Double) throws {
+    let rate = try #require(Pricing.standard.rate(for: model))
+    let tokens = Tokens(input: 250_000, read: 250_000, shortWrite: 250_000, longWrite: 250_000, output: 250_000)
+    #expect(abs(rate.dollars(for: tokens) - expected / 4) < 0.000001)
 }
 
 @Test func solStandardPriceAndAlias() throws {
@@ -57,12 +66,13 @@ func bedrockModelIDsUseStandardClaudeRates(model: String, output: Double) {
     }
 }
 
-@Test func cyberCacheTiersByContext() throws {
-    let rate = try #require(Pricing.standard.rate(for: "gpt-6-cyber"))
+@Test(arguments: [("gpt-6-cyber", 16.29, 27.58004), ("gpt-6.2-cyber", 32.48, 54.96008)])
+func cyberCacheTiersByContext(model: String, shortCost: Double, longCost: Double) throws {
+    let rate = try #require(Pricing.standard.rate(for: model))
     let short = Tokens(input: 122_000, read: 50_000, shortWrite: 50_000, longWrite: 50_000, output: 100_000)
     let long = Tokens(input: 122_001, read: 50_000, shortWrite: 50_000, longWrite: 50_000, output: 100_000)
-    #expect(abs(rate.dollars(for: short) - 16.29) < 0.000001)
-    #expect(abs(rate.dollars(for: long) - 27.58004) < 0.000001)
+    #expect(abs(rate.dollars(for: short) - shortCost) < 0.000001)
+    #expect(abs(rate.dollars(for: long) - longCost) < 0.000001)
 }
 
 @Test func haikuTier() throws {
